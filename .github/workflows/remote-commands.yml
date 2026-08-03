@@ -1,0 +1,28 @@
+name: Painel de Controle Quail
+
+on:
+  workflow_dispatch:
+    inputs:
+      comando:
+        description: 'Escolha o robo para ligar'
+        required: true
+        default: 'swarm'
+        type: choice
+        options:
+        - scanner
+        - sentinel
+        - traffic
+        - swarm
+        - lives
+        - stories
+        - stock_hunter
+        - global_sales
+
+jobs:
+  executar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rodando o Robo Selecionado
+        run: |
+          echo "Ligando o robo: ${{ github.event.inputs.comando }}"
+          echo "Comando enviado para o Enxame de Aco v10.0"
